@@ -1,5 +1,7 @@
 # ClaudeBlock
 
+[![CI](https://github.com/rectinajh/claudeblock/actions/workflows/ci.yml/badge.svg)](https://github.com/rectinajh/claudeblock/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) · [中文](README.zh-CN.md)
+
 **Block ClaudeBot — and the rest of the AI crawler spam — before it eats your bandwidth.**
 
 ```bash
