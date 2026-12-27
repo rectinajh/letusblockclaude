@@ -13,16 +13,16 @@ import {
 import { applyCloudflareRule, buildCloudflareRulePayload } from './src/cloudflare.mjs';
 
 const HELP = `
-claudeblock — block ClaudeBot and other AI crawlers.
+letusblockclaude — block ClaudeBot and other AI crawlers.
 
 USAGE
-  claudeblock list       [--group claude|ai|seo|all] [--json]
-  claudeblock expression [--group claude|ai|seo|all]
-  claudeblock nginx      [--group claude|ai|seo|all] [--part map|server]
-  claudeblock robots     [--group claude|ai|seo|all]
-  claudeblock regex      [--group claude|ai|seo|all]
-  claudeblock check <url> [--group claude|ai|seo|all]
-  claudeblock apply --zone <zone-id> --token <api-token> [--group claude] [--dry-run]
+  letusblockclaude list       [--group claude|ai|seo|all] [--json]
+  letusblockclaude expression [--group claude|ai|seo|all]
+  letusblockclaude nginx      [--group claude|ai|seo|all] [--part map|server]
+  letusblockclaude robots     [--group claude|ai|seo|all]
+  letusblockclaude regex      [--group claude|ai|seo|all]
+  letusblockclaude check <url> [--group claude|ai|seo|all]
+  letusblockclaude apply --zone <zone-id> --token <api-token> [--group claude] [--dry-run]
 
 GROUPS
   claude   Anthropic crawlers only: ClaudeBot, Claude-User, Claude-SearchBot, ... (default, 5 UAs)
@@ -31,12 +31,12 @@ GROUPS
   all      everything in data/crawlers.json (AI + SEO + low-value MCP/indexer bots)
 
 EXAMPLES
-  claudeblock expression                         # paste into Cloudflare WAF — Edit expression
-  claudeblock expression > cloudflare-rule.txt
-  claudeblock nginx --part map > /etc/nginx/conf.d/claudeblock.conf
-  claudeblock nginx --part server > /etc/nginx/snippets/claudeblock.conf
-  claudeblock check https://example.com          # verify all Claude UAs get blocked
-  CLOUDFLARE_API_TOKEN=... claudeblock apply --zone $ZONE_ID --group claude
+  letusblockclaude expression                         # paste into Cloudflare WAF — Edit expression
+  letusblockclaude expression > cloudflare-rule.txt
+  letusblockclaude nginx --part map > /etc/nginx/conf.d/letusblockclaude.conf
+  letusblockclaude nginx --part server > /etc/nginx/snippets/letusblockclaude.conf
+  letusblockclaude check https://example.com          # verify all Claude UAs get blocked
+  CLOUDFLARE_API_TOKEN=... letusblockclaude apply --zone $ZONE_ID --group claude
 
 apply needs a Cloudflare API token with: Zone → Zone WAF → Edit.
 `;
@@ -124,7 +124,7 @@ async function main() {
   }
   if (cmd === 'check') {
     const url = pos[1];
-    if (!url) { console.error('check needs a URL: claudeblock check https://example.com'); return 2; }
+    if (!url) { console.error('check needs a URL: letusblockclaude check https://example.com'); return 2; }
     return checkUrl(url, groupOf(opts));
   }
   if (cmd === 'apply') {

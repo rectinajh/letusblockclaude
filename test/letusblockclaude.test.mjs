@@ -44,13 +44,13 @@ test('Cloudflare expression: one parenthesised contains per UA', () => {
 
 test('nginx map: default 0, escaped dots/spaces, and server rule', () => {
   const map = nginxMap(selectCrawlers('all'));
-  assert.match(map, /map \$http_user_agent \$claudeblock_bad_bot \{/);
+  assert.match(map, /map \$http_user_agent \$letusblockclaude_bad_bot \{/);
   assert.match(map, /default 0;/);
   assert.ok(map.includes('~*visionheight\\.com 1;'));
   assert.ok(map.includes('~*mcptry\\.com\\sindexer 1;'));
   assert.ok(map.includes('~*Glama/ 1;'));
   assert.equal(escapeRegex('a b.c'), 'a\\sb\\.c');
-  assert.match(nginxServerRule(), /if \(\$claudeblock_bad_bot\) \{ return 403; \}/);
+  assert.match(nginxServerRule(), /if \(\$letusblockclaude_bad_bot\) \{ return 403; \}/);
 });
 
 test('robots.txt lists every selected UA with Disallow: /', () => {

@@ -1,14 +1,14 @@
-# ClaudeBlock
+# letusblockclaude
 
 **在 ClaudeBot 吃掉你带宽之前，把它拦在门外。**
 
 零依赖的 Node 18+ 小工具：一份人工维护的爬虫 UA 名单 + 一套直接能用的规则 —— Cloudflare WAF、nginx、robots.txt —— 外加一个真的会去请求你站点做验证的 `check` 命令。
 
 ```bash
-git clone https://github.com/rectinajh/claudeblock
-cd claudeblock
+git clone https://github.com/rectinajh/letusblockclaude
+cd letusblockclaude
 node cli.mjs expression                      # 粘进 Cloudflare WAF → Custom rules → Edit expression
-node cli.mjs nginx --part map > /etc/nginx/conf.d/claudeblock.conf
+node cli.mjs nginx --part map > /etc/nginx/conf.d/letusblockclaude.conf
 node cli.mjs check https://example.com       # 验证：全部被拦 = 退出码 0
 ```
 
@@ -58,14 +58,14 @@ node cli.mjs apply --zone <zone-id> --token <api-token> [--group claude] [--dry-
 CLOUDFLARE_API_TOKEN=... node cli.mjs apply --zone <ZONE_ID> --group claude
 ```
 
-会建一条叫 `claudeblock (claude)` 的规则，重跑是更新不是重复建。如果该 zone 没有 custom ruleset，先在面板里任意建一条 Custom Rule。
+会建一条叫 `letusblockclaude (claude)` 的规则，重跑是更新不是重复建。如果该 zone 没有 custom ruleset，先在面板里任意建一条 Custom Rule。
 
 ## 2. nginx（源站层，没 Cloudflare 也能用）
 
 ```bash
-node cli.mjs nginx --part map > /etc/nginx/conf.d/claudeblock.conf
-node cli.mjs nginx --part server > /etc/nginx/snippets/claudeblock.conf
-# 在要保护的 server { } 里加： include /etc/nginx/snippets/claudeblock.conf;
+node cli.mjs nginx --part map > /etc/nginx/conf.d/letusblockclaude.conf
+node cli.mjs nginx --part server > /etc/nginx/snippets/letusblockclaude.conf
+# 在要保护的 server { } 里加： include /etc/nginx/snippets/letusblockclaude.conf;
 nginx -t && systemctl reload nginx
 ```
 

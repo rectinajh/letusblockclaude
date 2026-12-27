@@ -1,10 +1,10 @@
 {
-  "name": "claudeblock",
+  "name": "letusblockclaude",
   "version": "0.1.0",
   "description": "Block ClaudeBot and other AI crawlers — Cloudflare WAF, nginx, and robots.txt rules from one zero-dependency CLI.",
   "type": "module",
   "bin": {
-    "claudeblock": "./cli.mjs"
+    "letusblockclaude": "./cli.mjs"
   },
   "files": [
     "cli.mjs",
@@ -15,7 +15,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/claudeblock.test.mjs",
+    "test": "node --test test/letusblockclaude.test.mjs",
     "examples": "node scripts/build-examples.mjs"
   },
   "keywords": [
@@ -35,10 +35,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rectinajh/claudeblock.git"
+    "url": "git+https://github.com/rectinajh/letusblockclaude.git"
   },
-  "homepage": "https://github.com/rectinajh/claudeblock#readme",
+  "homepage": "https://github.com/rectinajh/letusblockclaude#readme",
   "bugs": {
-    "url": "https://github.com/rectinajh/claudeblock/issues"
+    "url": "https://github.com/rectinajh/letusblockclaude/issues"
   }
 }

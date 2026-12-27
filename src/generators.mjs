@@ -10,13 +10,13 @@ export function cloudflareExpression(crawlers) {
   return crawlers.map((c) => `(http.user_agent contains "${c.token}")`).join(' or ');
 }
 
-export const NGINX_VAR = 'claudeblock_bad_bot';
+export const NGINX_VAR = 'letusblockclaude_bad_bot';
 
 /** An nginx `map` block. Put it in the http context (e.g. /etc/nginx/conf.d/). */
 export function nginxMap(crawlers, variable = NGINX_VAR) {
   const lines = crawlers.map((c) => `    ~*${escapeRegex(c.token)} 1;`);
   return [
-    '# claudeblock — generated. Put this file in /etc/nginx/conf.d/ (http context).',
+    '# letusblockclaude — generated. Put this file in /etc/nginx/conf.d/ (http context).',
     `map $http_user_agent $${variable} {`,
     '    default 0;',
     ...lines,

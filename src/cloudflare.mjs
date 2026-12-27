@@ -4,7 +4,7 @@ import { cloudflareExpression } from './generators.mjs';
 export const CF_API_BASE = 'https://api.cloudflare.com/client/v4';
 
 export function cloudflareRuleDescription(group) {
-  return `claudeblock (${group})`;
+  return `letusblockclaude (${group})`;
 }
 
 export function buildCloudflareRulePayload(crawlers, group) {
@@ -43,7 +43,7 @@ export async function applyCloudflareRule({ zoneId, token, group = 'claude', fet
   }
   const detail = await api(`/zones/${zoneId}/rulesets/${custom.id}`);
   const existing = (detail.rules ?? []).find(
-    (r) => typeof r.description === 'string' && r.description.startsWith('claudeblock'),
+    (r) => typeof r.description === 'string' && r.description.startsWith('letusblockclaude'),
   );
   if (existing) {
     await api(`/zones/${zoneId}/rulesets/${custom.id}/rules/${existing.id}`, {

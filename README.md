@@ -1,14 +1,14 @@
-# ClaudeBlock
+# letusblockclaude
 
-[![CI](https://github.com/rectinajh/claudeblock/actions/workflows/ci.yml/badge.svg)](https://github.com/rectinajh/claudeblock/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Declauder](https://img.shields.io/badge/Declauder-blocking%20ClaudeBot-d97706)](https://github.com/rectinajh/claudeblock#become-a-declauder) · [中文](README.zh-CN.md)
+[![CI](https://github.com/rectinajh/letusblockclaude/actions/workflows/ci.yml/badge.svg)](https://github.com/rectinajh/letusblockclaude/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Declauder](https://img.shields.io/badge/Declauder-blocking%20ClaudeBot-d97706)](https://github.com/rectinajh/letusblockclaude#become-a-declauder) · [中文](README.zh-CN.md)
 
 **Block ClaudeBot — and the rest of the AI crawler spam — before it eats your bandwidth.**
 
 ```bash
-git clone https://github.com/rectinajh/claudeblock
-cd claudeblock
+git clone https://github.com/rectinajh/letusblockclaude
+cd letusblockclaude
 node cli.mjs expression            # paste into Cloudflare WAF → Custom rules → Edit expression
-node cli.mjs nginx --part map > /etc/nginx/conf.d/claudeblock.conf
+node cli.mjs nginx --part map > /etc/nginx/conf.d/letusblockclaude.conf
 node cli.mjs check https://example.com   # prove the block works (exit 0 = all blocked)
 ```
 
@@ -22,7 +22,7 @@ Zero dependencies. Node 18+. MIT. Not affiliated with Anthropic.
 
 AI crawlers don't bring you customers — they just bring requests.
 On one live site in Dec 2026, the `all` list matched **55,360 requests in 30 days — 12.3% of all traffic** — while all four human-behaviour counters were zero.
-ClaudeBlock makes it trivial to say no: a curated UA list, copy-paste rules for the stacks people actually run, and a command that checks your own site is returning 403 to the bots.
+letusblockclaude makes it trivial to say no: a curated UA list, copy-paste rules for the stacks people actually run, and a command that checks your own site is returning 403 to the bots.
 
 ## What it blocks
 
@@ -62,7 +62,7 @@ node cli.mjs expression --group all    # all 55
 
 Cloudflare dashboard → your zone → **Security → WAF → Custom rules → Create rule**:
 
-1. **Rule name**: `claudeblock`
+1. **Rule name**: `letusblockclaude`
 2. **When incoming requests match…** → **Edit expression** → paste the output of `node cli.mjs expression`
 3. **Action**: **Block** → **Deploy**
 
@@ -72,22 +72,22 @@ Or apply it from the CLI (API token needs **Zone → Zone WAF → Edit**):
 CLOUDFLARE_API_TOKEN=... node cli.mjs apply --zone <ZONE_ID> --group claude
 ```
 
-The CLI creates a rule named `claudeblock (claude)`; re-running updates it instead of duplicating. If the zone has no custom ruleset yet, create any custom rule once in the dashboard first.
+The CLI creates a rule named `letusblockclaude (claude)`; re-running updates it instead of duplicating. If the zone has no custom ruleset yet, create any custom rule once in the dashboard first.
 
 ## 2. nginx (origin-level, works without Cloudflare)
 
 ```bash
 # http context — on Debian/Ubuntu /etc/nginx/conf.d/*.conf is included automatically
-node cli.mjs nginx --part map > /etc/nginx/conf.d/claudeblock.conf
+node cli.mjs nginx --part map > /etc/nginx/conf.d/letusblockclaude.conf
 
 # server context — save the snippet and include it inside your server { } block
-node cli.mjs nginx --part server > /etc/nginx/snippets/claudeblock.conf
-#   include /etc/nginx/snippets/claudeblock.conf;
+node cli.mjs nginx --part server > /etc/nginx/snippets/letusblockclaude.conf
+#   include /etc/nginx/snippets/letusblockclaude.conf;
 
 nginx -t && systemctl reload nginx
 ```
 
-The generated map is case-insensitive (`~*`), escapes dots/spaces, keeps `default 0`, and the include only adds `if ($claudeblock_bad_bot) { return 403; }`.
+The generated map is case-insensitive (`~*`), escapes dots/spaces, keeps `default 0`, and the include only adds `if ($letusblockclaude_bad_bot) { return 403; }`.
 
 ## 3. robots.txt
 
@@ -144,10 +144,10 @@ Three steps:
 2. **Prove it.** Run `node cli.mjs check https://your.site --group claude` until it reports `5/5 blocked`.
 3. **Say it.** Put the Declauder badge in your README:
 
-[![Declauder](https://img.shields.io/badge/Declauder-blocking%20ClaudeBot-d97706)](https://github.com/rectinajh/claudeblock#become-a-declauder)
+[![Declauder](https://img.shields.io/badge/Declauder-blocking%20ClaudeBot-d97706)](https://github.com/rectinajh/letusblockclaude#become-a-declauder)
 
 ```markdown
-[![Declauder](https://img.shields.io/badge/Declauder-blocking%20ClaudeBot-d97706)](https://github.com/rectinajh/claudeblock#become-a-declauder)
+[![Declauder](https://img.shields.io/badge/Declauder-blocking%20ClaudeBot-d97706)](https://github.com/rectinajh/letusblockclaude#become-a-declauder)
 ```
 
 Then tell one other site owner. That is how a crawl becomes a wall.
