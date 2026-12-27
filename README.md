@@ -1,6 +1,6 @@
 # ClaudeBlock
 
-[![CI](https://github.com/rectinajh/claudeblock/actions/workflows/ci.yml/badge.svg)](https://github.com/rectinajh/claudeblock/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) · [中文](README.zh-CN.md)
+[![CI](https://github.com/rectinajh/claudeblock/actions/workflows/ci.yml/badge.svg)](https://github.com/rectinajh/claudeblock/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Declauder](https://img.shields.io/badge/Declauder-blocking%20ClaudeBot-d97706)](https://github.com/rectinajh/claudeblock#become-a-declauder) · [中文](README.zh-CN.md)
 
 **Block ClaudeBot — and the rest of the AI crawler spam — before it eats your bandwidth.**
 
@@ -13,6 +13,8 @@ node cli.mjs check https://example.com   # prove the block works (exit 0 = all b
 ```
 
 Zero dependencies. Node 18+. MIT. Not affiliated with Anthropic.
+
+> **Become a Declauder.** *declaude* (v.) — take your site back from Claude's crawler. One command, no ceremony. [Start here →](#become-a-declauder)
 
 ---
 
@@ -129,6 +131,26 @@ It sends one request per selected UA (5 for `claude`, 55 for `all`) and exits 1 
 3. Run `npm run examples` to refresh the generated files.
 
 Please include where the UA string was observed (a log line or a vendor doc).
+
+## Become a Declauder
+
+**Declauder** *(noun)* — a site owner who looked at what ClaudeBot was doing to their bandwidth, said *not mine*, and flipped the switch.
+
+It is not a membership, a certificate, or a product. It is a decision: your site, your rules.
+
+Three steps:
+
+1. **Block it.** Run `node cli.mjs expression` in Cloudflare WAF, or `node cli.mjs nginx --part map` at your origin.
+2. **Prove it.** Run `node cli.mjs check https://your.site --group claude` until it reports `5/5 blocked`.
+3. **Say it.** Put the Declauder badge in your README:
+
+[![Declauder](https://img.shields.io/badge/Declauder-blocking%20ClaudeBot-d97706)](https://github.com/rectinajh/claudeblock#become-a-declauder)
+
+```markdown
+[![Declauder](https://img.shields.io/badge/Declauder-blocking%20ClaudeBot-d97706)](https://github.com/rectinajh/claudeblock#become-a-declauder)
+```
+
+Then tell one other site owner. That is how a crawl becomes a wall.
 
 ## License
 
