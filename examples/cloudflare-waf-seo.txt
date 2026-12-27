@@ -1,0 +1,1 @@
+(http.user_agent contains "SemrushBot") or (http.user_agent contains "AhrefsBot") or (http.user_agent contains "MJ12bot") or (http.user_agent contains "DotBot") or (http.user_agent contains "DataForSeoBot") or (http.user_agent contains "BLEXBot") or (http.user_agent contains "Screaming Frog") or (http.user_agent contains "PetalBot")

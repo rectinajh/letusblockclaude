@@ -1,0 +1,44 @@
+{
+  "name": "claudeblock",
+  "version": "0.1.0",
+  "description": "Block ClaudeBot and other AI crawlers — Cloudflare WAF, nginx, and robots.txt rules from one zero-dependency CLI.",
+  "type": "module",
+  "bin": {
+    "claudeblock": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "src",
+    "data",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/claudeblock.test.mjs",
+    "examples": "node scripts/build-examples.mjs"
+  },
+  "keywords": [
+    "claudebot",
+    "claude",
+    "anthropic",
+    "ai-crawler",
+    "cloudflare-waf",
+    "nginx",
+    "robots-txt",
+    "scraping",
+    "bot-blocking"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rectinajh/claudeblock.git"
+  },
+  "homepage": "https://github.com/rectinajh/claudeblock#readme",
+  "bugs": {
+    "url": "https://github.com/rectinajh/claudeblock/issues"
+  }
+}

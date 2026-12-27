@@ -1,0 +1,1 @@
+(?i)(ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|Claude-Web|GPTBot|OAI-SearchBot|ChatGPT-User|PerplexityBot|Perplexity-User|CCBot|Bytespider|Amazonbot|meta-externalagent|cohere-ai|cohere-training-data-crawler|Diffbot|Omgilibot|YouBot|DuckAssistBot|MistralAI-User|ImagesiftBot|ElevenlabsCrawler)

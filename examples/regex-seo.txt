@@ -1,0 +1,1 @@
+(?i)(SemrushBot|AhrefsBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|Screaming\sFrog|PetalBot)

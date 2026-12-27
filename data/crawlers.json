@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "updated": "2026-12-27",
+  "about": "Curated User-Agent substrings for AI / SEO / junk crawlers. Matching is case-insensitive substring matching. See README for limitations.",
+  "references": [
+    "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-website-owners-prevent-anthropic-from-crawling-their-website",
+    "https://platform.openai.com/docs/bots",
+    "https://commoncrawl.org/ccbot"
+  ],
+  "crawlers": [
+    {
+      "token": "ClaudeBot",
+      "vendor": "Anthropic",
+      "tier": "claude",
+      "use": "Training crawler (ClaudeBot/1.0)"
+    },
+    {
+      "token": "Claude-User",
+      "vendor": "Anthropic",
+      "tier": "claude",
+      "use": "User-initiated fetch (Claude-User)"
+    },
+    {
+      "token": "Claude-SearchBot",
+      "vendor": "Anthropic",
+      "tier": "claude",
+      "use": "Search indexing (Claude-SearchBot)"
+    },
+    {
+      "token": "anthropic-ai",
+      "vendor": "Anthropic",
+      "tier": "claude",
+      "use": "Legacy Anthropic crawler"
+    },
+    {
+      "token": "Claude-Web",
+      "vendor": "Anthropic",
+      "tier": "claude",
+      "use": "Legacy Anthropic crawler"
+    },
+    {
+      "token": "GPTBot",
+      "vendor": "OpenAI",
+      "tier": "ai",
+      "use": "Training crawler"
+    },
+    {
+      "token": "OAI-SearchBot",
+      "vendor": "OpenAI",
+      "tier": "ai",
+      "use": "Search indexing"
+    },
+    {
+      "token": "ChatGPT-User",
+      "vendor": "OpenAI",
+      "tier": "ai",
+      "use": "User-initiated fetch"
+    },
+    {
+      "token": "PerplexityBot",
+      "vendor": "Perplexity",
+      "tier": "ai",
+      "use": "Answer-engine crawler"
+    },
+    {
+      "token": "Perplexity-User",
+      "vendor": "Perplexity",
+      "tier": "ai",
+      "use": "User-initiated fetch"
+    },
+    {
+      "token": "CCBot",
+      "vendor": "Common Crawl",
+      "tier": "ai",
+      "use": "Open web dataset crawler"
+    },
+    {
+      "token": "Bytespider",
+      "vendor": "ByteDance",
+      "tier": "ai",
+      "use": "Training crawler"
+    },
+    {
+      "token": "Amazonbot",
+      "vendor": "Amazon",
+      "tier": "ai",
+      "use": "Amazon search / AI crawler"
+    },
+    {
+      "token": "meta-externalagent",
+      "vendor": "Meta",
+      "tier": "ai",
+      "use": "Meta AI crawler"
+    },
+    {
+      "token": "cohere-ai",
+      "vendor": "Cohere",
+      "tier": "ai",
+      "use": "AI crawler"
+    },
+    {
+      "token": "cohere-training-data-crawler",
+      "vendor": "Cohere",
+      "tier": "ai",
+      "use": "Training crawler"
+    },
+    {
+      "token": "Diffbot",
+      "vendor": "Diffbot",
+      "tier": "ai",
+      "use": "Knowledge graph crawler"
+    },
+    {
+      "token": "Omgilibot",
+      "vendor": "Webz.io",
+      "tier": "ai",
+      "use": "Data crawler"
+    },
+    {
+      "token": "YouBot",
+      "vendor": "You.com",
+      "tier": "ai",
+      "use": "Search / AI crawler"
+    },
+    {
+      "token": "DuckAssistBot",
+      "vendor": "DuckDuckGo",
+      "tier": "ai",
+      "use": "AI-assisted search"
+    },
+    {
+      "token": "MistralAI-User",
+      "vendor": "Mistral AI",
+      "tier": "ai",
+      "use": "User-initiated fetch"
+    },
+    {
+      "token": "ImagesiftBot",
+      "vendor": "Imagesift",
+      "tier": "ai",
+      "use": "Image dataset crawler"
+    },
+    {
+      "token": "ElevenlabsCrawler",
+      "vendor": "ElevenLabs",
+      "tier": "ai",
+      "use": "AI crawler"
+    },
+    {
+      "token": "SemrushBot",
+      "vendor": "Semrush",
+      "tier": "seo",
+      "use": "SEO audit crawler"
+    },
+    {
+      "token": "AhrefsBot",
+      "vendor": "Ahrefs",
+      "tier": "seo",
+      "use": "SEO audit crawler"
+    },
+    {
+      "token": "MJ12bot",
+      "vendor": "Majestic",
+      "tier": "seo",
+      "use": "SEO audit crawler"
+    },
+    {
+      "token": "DotBot",
+      "vendor": "Moz",
+      "tier": "seo",
+      "use": "SEO audit crawler"
+    },
+    {
+      "token": "DataForSeoBot",
+      "vendor": "DataForSEO",
+      "tier": "seo",
+      "use": "SEO data crawler"
+    },
+    {
+      "token": "BLEXBot",
+      "vendor": "WebMeUp",
+      "tier": "seo",
+      "use": "SEO audit crawler"
+    },
+    {
+      "token": "Screaming Frog",
+      "vendor": "Screaming Frog",
+      "tier": "seo",
+      "use": "SEO crawler"
+    },
+    {
+      "token": "PetalBot",
+      "vendor": "Huawei",
+      "tier": "seo",
+      "use": "Search / discovery crawler"
+    },
+    {
+      "token": "mcptry.com indexer",
+      "vendor": "mcptry",
+      "tier": "junk",
+      "use": "MCP directory indexer"
+    },
+    {
+      "token": "mcpbeat",
+      "vendor": "mcpbeat",
+      "tier": "junk",
+      "use": "MCP directory liveness check"
+    },
+    {
+      "token": "LivelapBot",
+      "vendor": "Livelap",
+      "tier": "junk",
+      "use": "Directory crawler"
+    },
+    {
+      "token": "contextdogbot",
+      "vendor": "contextdog",
+      "tier": "junk",
+      "use": "Directory crawler"
+    },
+    {
+      "token": "KeenableBot",
+      "vendor": "Keenable",
+      "tier": "junk",
+      "use": "AI directory crawler"
+    },
+    {
+      "token": "Glama/",
+      "vendor": "Glama",
+      "tier": "junk",
+      "use": "MCP directory crawler"
+    },
+    {
+      "token": "SentinelOracle",
+      "vendor": "Glimind",
+      "tier": "junk",
+      "use": "Directory liveness check"
+    },
+    {
+      "token": "Cursor-GrokBot",
+      "vendor": "Cursor",
+      "tier": "junk",
+      "use": "Agent crawler"
+    },
+    {
+      "token": "ModatScanner",
+      "vendor": "Modat",
+      "tier": "junk",
+      "use": "Security scanner"
+    },
+    {
+      "token": "GenomeCrawler",
+      "vendor": "Nokia",
+      "tier": "junk",
+      "use": "Dataset crawler"
+    },
+    {
+      "token": "BOTERNITY",
+      "vendor": "Boternity",
+      "tier": "junk",
+      "use": "MCP weather bot"
+    },
+    {
+      "token": "OpenmindTravel",
+      "vendor": "Openmind Travel",
+      "tier": "junk",
+      "use": "Link preview bot"
+    },
+    {
+      "token": "RankSharkBot",
+      "vendor": "RankShark",
+      "tier": "junk",
+      "use": "SEO tool crawler"
+    },
+    {
+      "token": "ShapBot",
+      "vendor": "Shap",
+      "tier": "junk",
+      "use": "Directory crawler"
+    },
+    {
+      "token": "SealKeeperBot",
+      "vendor": "SealKeeper",
+      "tier": "junk",
+      "use": "Liveness checker"
+    },
+    {
+      "token": "visionheight.com",
+      "vendor": "visionheight",
+      "tier": "junk",
+      "use": "Scanner"
+    },
+    {
+      "token": "research-scanner",
+      "vendor": "research-scanner",
+      "tier": "junk",
+      "use": "Research scanner"
+    },
+    {
+      "token": "bxzxxr-archive",
+      "vendor": "bxzxxr",
+      "tier": "junk",
+      "use": "Archive crawler"
+    },
+    {
+      "token": "SkytabBot",
+      "vendor": "Skytab",
+      "tier": "junk",
+      "use": "URL resolver"
+    },
+    {
+      "token": "PubkyWebIndex",
+      "vendor": "Pubky",
+      "tier": "junk",
+      "use": "Indexer"
+    },
+    {
+      "token": "agent-tools.cloud-crawler",
+      "vendor": "agent-tools.cloud",
+      "tier": "junk",
+      "use": "Directory crawler"
+    },
+    {
+      "token": "diderot-bot",
+      "vendor": "Diderot",
+      "tier": "junk",
+      "use": "Link preview bot"
+    },
+    {
+      "token": "Epochal-Search",
+      "vendor": "Epochal",
+      "tier": "junk",
+      "use": "Search crawler"
+    },
+    {
+      "token": "Reflectionbot",
+      "vendor": "Reflection AI",
+      "tier": "junk",
+      "use": "AI crawler"
+    }
+  ]
+}
